@@ -27,6 +27,7 @@ for source in build.rglob('*'):
         shutil.copyfile(source, target)
 src = Path(__file__).parent
 shutil.copyfile(src / 'holm.json', out / 'holm.json')
+shutil.copyfile(src / 'holm.symbol.svg', out / 'holm.symbol.svg')
 shutil.copytree(src / 'api', out / 'api')
 # Only the welcome page may be served without checking a session.
 def revision(contents):
@@ -45,13 +46,13 @@ manifest = {
     'start_url': '/', 'scope': '/', 'display': 'standalone',
     'background_color': '#ffffff', 'theme_color': '#7300c3', 'lang': 'en',
     'icons': [
-        {'src': '/android-chrome-192x192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
-        {'src': '/android-chrome-512x512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
-        {'src': '/maskable-192x192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'maskable'},
-        {'src': '/maskable-512x512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
         {'src': '/apple-touch-icon.png', 'sizes': '180x180', 'type': 'image/png'},
         {'src': '/favicon-32x32.png', 'sizes': '32x32', 'type': 'image/png'},
         {'src': '/favicon-16x16.png', 'sizes': '16x16', 'type': 'image/png'},
+        {'src': '/favicon.svg', 'sizes': 'any', 'type': 'image/svg+xml'},
+        {'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+        {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+        {'src': '/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
     ],
 }
 manifest_text = json.dumps(manifest, separators=(',', ':')) + '\n'
@@ -67,7 +68,7 @@ html = html.replace('</body>', (src / 'account.html').read_text() + f'<link rel=
 (out / 'api/workspace.html').write_text(html)
 stage_share_card = runpy.run_path(str(src.parent / 'social/share_card.py'))['stage_share_card']
 welcome = stage_share_card(out, src / 'welcome.html')
-icon_links = '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=actual"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=actual"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=actual">'
+icon_links = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=actual"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=actual"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=actual"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=actual">'
 welcome = welcome.replace('<link rel="icon" href="/favicon.ico">', icon_links + '<link rel="icon" href="/favicon.ico?v=actual">')
 welcome = welcome.replace('</head>', '</head>' if 'rel="manifest"' in welcome else icon_links + '</head>')
 # An exact web/index.html bypasses the Fetch handler. Serve the guest page

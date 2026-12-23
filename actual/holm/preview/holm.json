@@ -1,7 +1,10 @@
 {
   "name": "budget-preview",
-  "title": "Budget preview",
+  "title": "Actual Budget",
+  "shortName": "Actual",
   "description": "Device-only preview of Actual Budget by James Long and the Actual Budget contributors.",
+  "themeColor": "#7300c3",
+  "iconStyle": "flat",
   "web": {
     "spa": false,
     "mark": false,

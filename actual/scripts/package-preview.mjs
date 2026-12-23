@@ -20,4 +20,9 @@ mkdirSync(resolve('dist'), { recursive: true });
 const result = spawnSync('python3', [resolve('holm/preview/stage.py'), out, actualRoot], {
   stdio: 'inherit',
 });
-process.exit(result.status ?? 1);
+if (result.status !== 0) process.exit(result.status ?? 1);
+
+const identity = spawnSync('holm', ['app', 'identity', 'generate', out], {
+  stdio: 'inherit',
+});
+process.exit(identity.status ?? 1);
