@@ -1,0 +1,11 @@
+{
+  "name": "sharedrop",
+  "repo": "https://github.com/LimeWireOfficial/sharedrop.io.git",
+  "commit": "c1809a1333f5bd078ed20078eea8095585f6bae4",
+  "license": "MIT",
+  "build": {
+    "packageManager": "npm",
+    "commands": ["npm ci", "npm run build:holm"],
+    "output": "build/holm"
+  }
+}

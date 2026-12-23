@@ -7,6 +7,8 @@ This repo keeps upstream projects untouched. Each folder builds a Holm App Spec 
 ## Packages
 
 - [`actual/`](./actual/) — Actual Budget package builder for Holm
+- [`sharedrop/`](./sharedrop/) — ShareDrop package builder for Holm
+- [`mapus/`](./mapus/) — Mapus package builder for Holm
 
 ## Pattern
 
