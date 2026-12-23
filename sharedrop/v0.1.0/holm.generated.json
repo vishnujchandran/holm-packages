@@ -1,0 +1,27 @@
+{
+  "digest": "sha256:6b367dba1b1442fdffe2904f0edc3ac21231db43a56e89ee7bbbb62a1bf505aa",
+  "inputs": {
+    "symbolHash": "sha256:176ad880da354c3cd5e92109c22b37255812784e4561cf81fcfb63e8338d0436",
+    "themeColor": "#00934a",
+    "name": "ShareDrop",
+    "subtitle": "Direct browser-to-browser file transfer with optional sign-in and confirmed pairing.",
+    "iconStyle": "glass"
+  },
+  "generator": {
+    "id": "holm app identity generate",
+    "version": "0.327.0",
+    "dependencies": {}
+  },
+  "outputs": {
+    "web/404.html": "sha256:dc1ca0e90f2d63599beca8ec82e79dbc27ccfaffcbf36b63902f04f107e481ac",
+    "web/apple-touch-icon.png": "sha256:3c64758fc017153f24f0c6db4977d59262967735708e98ee28d8e509195a2795",
+    "web/favicon.ico": "sha256:0638da7896469fb22b287cf12b13ed782349dbd89fd185120b16c888bf180c78",
+    "web/favicon.png": "sha256:e72776aa0e087115a5377e80fc4ff90ab550352e5c0b4b51b0f9adbc626196fb",
+    "web/favicon.svg": "sha256:e6748f697eb91064f731e2681618a91e580d3b962ec338c925410e6918092d8f",
+    "web/icon-192.png": "sha256:d9e4629742296b71fd76ae27ff4d1e040f5e3b3077c30a18124d61b190d9de42",
+    "web/icon-512.png": "sha256:982acf407b3e37aea1cbf1e42edb846c856bf3401568c13db5fa421bcdb578e8",
+    "web/icon-maskable-512.png": "sha256:a3240a233c7ab0526f9cf70c764d08fa2cc1aedc66f0027b2c77fe7fda2dcf9a",
+    "web/manifest.webmanifest": "sha256:86a82a6c536201e7a4eaf76628a9abc2628896bf2c3d2d113c791f02db99fa46",
+    "web/social_preview.png": "sha256:7e35f041f003efe1f4e4f6c8b843a82c2fb4e1d0f06ff6335ce4cc0b07b6c607"
+  }
+}

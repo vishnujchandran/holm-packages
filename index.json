@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "repository": "github.com/vishnujchandran/holm-packages",
+  "apps": [
+    {
+      "name": "actual",
+      "path": "actual",
+      "version": "0.1.0",
+      "tag": "actual/v0.1.0",
+      "h1": "h1:CqktG0Bw4Fcy1yWbIpj3NBdIUGv+lJMTd7YaHJBr6NM=",
+      "files": 165,
+      "size": 18445093,
+      "title": "Actual Budget",
+      "description": "Device-only preview of Actual Budget by James Long and the Actual Budget contributors.",
+      "themeColor": "#7300c3",
+      "symbol": "M 1.129843 23.309892 L 12.03672 0.145425 C 12.07831 0.056842 12.167272 0.000203 12.265132 0 L 12.743296 0 C 12.839866 0.000226 12.927878 0.055426 12.970127 0.142264 L 20.006643 14.597827 L 22.212519 13.748987 C 22.275189 13.724804 22.344904 13.726546 22.406288 13.753828 C 22.467672 13.781109 22.515681 13.83169 22.539726 13.894412 L 23.126168 15.421375 C 23.176092 15.551445 23.111422 15.697396 22.981533 15.747791 L 20.947164 16.530241 L 23.456536 21.686506 C 23.517861 21.812 23.465846 21.963448 23.340354 22.024778 L 21.869506 22.740048 C 21.744012 22.801373 21.592565 22.749357 21.531235 22.623866 L 18.941247 17.302416 L 1.569279 23.983273 C 1.50601 24.007503 1.435665 24.005334 1.374008 23.977254 C 1.312351 23.949174 1.264537 23.897531 1.241283 23.833897 L 1.121149 23.503529 C 1.097969 23.440494 1.100812 23.370828 1.129053 23.309892 Z M 12.528319 4.127225 L 4.853988 20.425893 L 18.000726 15.369212 Z M 17.441946 10.778839 L 18.178556 12.789498 L 1.420693 18.934496 C 1.289752 18.98229 1.144826 18.915129 1.096648 18.784329 L 0.533126 17.247882 C 0.485332 17.116941 0.552493 16.972015 0.683293 16.923837 Z"
+    },
+    {
+      "name": "sharedrop",
+      "path": "sharedrop",
+      "version": "0.1.0",
+      "tag": "sharedrop/v0.1.0",
+      "h1": "h1:eKzNO+gjC9NydQMoQiowlDzOFWr9k0dFOWHNIF/qCtc=",
+      "files": 34,
+      "size": 632675,
+      "title": "ShareDrop",
+      "description": "Direct browser-to-browser file transfer with optional sign-in and confirmed pairing.",
+      "themeColor": "#00934a"
+    },
+    {
+      "name": "mapus",
+      "path": "mapus",
+      "version": "0.1.0",
+      "tag": "mapus/v0.1.0",
+      "h1": "h1:MV8V4H5v8vakDS49TX4gz3MV/LkNa095vGsCBcf055c=",
+      "files": 76,
+      "size": 1113871,
+      "title": "Mapus",
+      "description": "Explore and annotate a shared map with Holm sign-in.",
+      "themeColor": "#634ff1",
+      "symbol": "M 0 4.8 L 7.2 1.2 L 16.8 4.8 L 24 1.2 L 24 19.2 L 16.8 22.8 L 7.2 19.2 L 0 22.8 Z M 7.2 4.8 L 2.4 7.2 L 2.4 19.2 L 7.2 16.8 Z M 9.6 4.8 L 9.6 16.8 L 14.4 18.6 L 14.4 6.6 Z M 16.8 7.2 L 16.8 19.2 L 21.6 16.8 L 21.6 4.8 Z"
+    }
+  ]
+}
