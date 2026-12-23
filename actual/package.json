@@ -1,0 +1,13 @@
+{
+  "name": "actual",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clean Holm package builder for Actual Budget. Upstream Actual stays outside this repo.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "package:preview": "node scripts/package-preview.mjs",
+    "package:workspace": "node scripts/package-workspace.mjs",
+    "validate": "holm app validate dist/holm --spec-v1"
+  }
+}
