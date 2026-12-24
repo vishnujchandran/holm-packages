@@ -1,0 +1,8 @@
+{
+  "subtitle": "Device-only budgeting preview",
+  "category": "Finance",
+  "description": "Run the Actual Budget browser client as a Holm-hosted preview. Holm provides the app shell and account menu; budgets in this package stay in the browser's local storage.\n\nUse this preview for testing the client and synthetic budgets. It is not a Holm sync server and does not back up budgets to the node.",
+  "access": "Anyone who can open the address can use the device-only preview. Holm sign-in is optional and does not isolate or sync browser budget data in this package.",
+  "whatsNew": "Official-style package migration for this repository.",
+  "screenshots": []
+}

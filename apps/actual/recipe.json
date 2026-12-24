@@ -1,0 +1,54 @@
+{
+  "app": "actual",
+  "version": "0.1.0-holm.1",
+  "title": "Actual Budget",
+  "description": "Device-only preview of Actual Budget by James Long and the Actual Budget contributors.",
+  "themeColor": "#7300c3",
+  "upstream": {
+    "name": "Actual Budget",
+    "maker": "Actual Budget contributors",
+    "repo": "https://github.com/actualbudget/actual.git",
+    "tag": "holm-pinned-70588d5",
+    "commit": "70588d5ea87d08a507bd62921e0732ea1ea775a2",
+    "license": "MIT",
+    "checkReleaseTag": false
+  },
+  "changes": "Upstream source is not edited. The package builds the pinned Actual browser client, stages a Holm App Spec v1 preview with Holm account controls and a script-free welcome page, and blocks remote release/news/sync connections. Budget data remains in browser storage for this preview package.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/build-preview.mjs": "holm/build-preview.mjs",
+      "build/preview/account.css": "holm/preview/account.css",
+      "build/preview/account.html": "holm/preview/account.html",
+      "build/preview/account.js": "holm/preview/account.js",
+      "build/preview/api/main.js": "holm/preview/api/main.js",
+      "build/preview/holm.json": "holm/preview/holm.json",
+      "build/preview/holm.symbol.svg": "holm/preview/holm.symbol.svg",
+      "build/preview/network-navigation.js": "holm/preview/network-navigation.js",
+      "build/preview/stage.py": "holm/preview/stage.py",
+      "build/preview/welcome.html": "holm/preview/welcome.html",
+      "build/social/actual-budget.png": "holm/social/actual-budget.png",
+      "build/social/share_card.py": "holm/social/share_card.py"
+    },
+    "run": [
+      "corepack yarn install --immutable",
+      "corepack yarn build:browser --skip-translations",
+      "node holm/build-preview.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "build/holm",
+      "to": ".",
+      "skip": ["holm.generated.json"]
+    }
+  ],
+  "listing": {
+    "allowMissingScreenshots": true
+  },
+  "forbid": [
+    "actualbudget.org/latest-release",
+    "api.actualbudget.org",
+    "analytics.actualbudget"
+  ]
+}

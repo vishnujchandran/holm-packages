@@ -10,7 +10,7 @@ This repo is being aligned with the official [`holmhq/packaged-apps`](https://gi
 | --- | --- | --- |
 | [`apps/sharedrop/`](./apps/sharedrop/) | Official-style recipe | Direct browser-to-browser file transfer with optional Holm sign-in and confirmed pairing. |
 | [`apps/mapus/`](./apps/mapus/) | Official-style recipe | Shared maps and annotations with Holm sign-in. |
-| [`actual/`](./actual/) | Legacy builder | Existing package builder retained during migration. |
+| [`apps/actual/`](./apps/actual/) | Official-style recipe | Device-only Actual Budget browser preview. |
 
 ## Install
 
@@ -72,6 +72,6 @@ Deploy only generated package folders such as `dist/<app>` or versioned release 
 
 ## Migration notes
 
-- `sharedrop` and `mapus` are official-style migrations.
-- `actual` remains in `index.json` as a legacy install entry until it is migrated.
+- `sharedrop`, `mapus` and `actual` are official-style migrations.
+- The original root-level app folders remain as legacy/reference builders until they are intentionally removed.
 - Publishing release tags is a separate operator action; this repo update only prepares the structure and generated metadata.

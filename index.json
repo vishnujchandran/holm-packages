@@ -5,15 +5,31 @@
     {
       "name": "actual",
       "path": "actual",
-      "version": "0.1.0",
-      "tag": "actual/v0.1.0",
-      "h1": "h1:CqktG0Bw4Fcy1yWbIpj3NBdIUGv+lJMTd7YaHJBr6NM=",
-      "files": 165,
-      "size": 18445093,
+      "version": "0.1.0-holm.1",
+      "tag": "actual/v0.1.0-holm.1",
+      "h1": "h1:us5mqby3C3qhCj5srXDuDyHFtOe3MIjES52I113kKfM=",
+      "recipe": "2dd2c74dd0feac31",
+      "files": 166,
+      "size": 18445632,
       "title": "Actual Budget",
-      "description": "Device-only preview of Actual Budget by James Long and the Actual Budget contributors.",
       "themeColor": "#7300c3",
-      "symbol": "M 1.129843 23.309892 L 12.03672 0.145425 C 12.07831 0.056842 12.167272 0.000203 12.265132 0 L 12.743296 0 C 12.839866 0.000226 12.927878 0.055426 12.970127 0.142264 L 20.006643 14.597827 L 22.212519 13.748987 C 22.275189 13.724804 22.344904 13.726546 22.406288 13.753828 C 22.467672 13.781109 22.515681 13.83169 22.539726 13.894412 L 23.126168 15.421375 C 23.176092 15.551445 23.111422 15.697396 22.981533 15.747791 L 20.947164 16.530241 L 23.456536 21.686506 C 23.517861 21.812 23.465846 21.963448 23.340354 22.024778 L 21.869506 22.740048 C 21.744012 22.801373 21.592565 22.749357 21.531235 22.623866 L 18.941247 17.302416 L 1.569279 23.983273 C 1.50601 24.007503 1.435665 24.005334 1.374008 23.977254 C 1.312351 23.949174 1.264537 23.897531 1.241283 23.833897 L 1.121149 23.503529 C 1.097969 23.440494 1.100812 23.370828 1.129053 23.309892 Z M 12.528319 4.127225 L 4.853988 20.425893 L 18.000726 15.369212 Z M 17.441946 10.778839 L 18.178556 12.789498 L 1.420693 18.934496 C 1.289752 18.98229 1.144826 18.915129 1.096648 18.784329 L 0.533126 17.247882 C 0.485332 17.116941 0.552493 16.972015 0.683293 16.923837 Z"
+      "symbol": "M 1.129843 23.309892 L 12.03672 0.145425 C 12.07831 0.056842 12.167272 0.000203 12.265132 0 L 12.743296 0 C 12.839866 0.000226 12.927878 0.055426 12.970127 0.142264 L 20.006643 14.597827 L 22.212519 13.748987 C 22.275189 13.724804 22.344904 13.726546 22.406288 13.753828 C 22.467672 13.781109 22.515681 13.83169 22.539726 13.894412 L 23.126168 15.421375 C 23.176092 15.551445 23.111422 15.697396 22.981533 15.747791 L 20.947164 16.530241 L 23.456536 21.686506 C 23.517861 21.812 23.465846 21.963448 23.340354 22.024778 L 21.869506 22.740048 C 21.744012 22.801373 21.592565 22.749357 21.531235 22.623866 L 18.941247 17.302416 L 1.569279 23.983273 C 1.50601 24.007503 1.435665 24.005334 1.374008 23.977254 C 1.312351 23.949174 1.264537 23.897531 1.241283 23.833897 L 1.121149 23.503529 C 1.097969 23.440494 1.100812 23.370828 1.129053 23.309892 Z M 12.528319 4.127225 L 4.853988 20.425893 L 18.000726 15.369212 Z M 17.441946 10.778839 L 18.178556 12.789498 L 1.420693 18.934496 C 1.289752 18.98229 1.144826 18.915129 1.096648 18.784329 L 0.533126 17.247882 C 0.485332 17.116941 0.552493 16.972015 0.683293 16.923837 Z",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "Actual Budget",
+        "maker": "Actual Budget contributors",
+        "url": "https://github.com/actualbudget/actual.git",
+        "release": "holm-pinned-70588d5",
+        "license": "MIT"
+      },
+      "subtitle": "Device-only budgeting preview",
+      "category": "Finance",
+      "featured": false,
+      "description": "Run the Actual Budget browser client as a Holm-hosted preview. Holm provides the app shell and account menu; budgets in this package stay in the browser's local storage.\n\nUse this preview for testing the client and synthetic budgets. It is not a Holm sync server and does not back up budgets to the node.",
+      "access": "Anyone who can open the address can use the device-only preview. Holm sign-in is optional and does not isolate or sync browser budget data in this package.",
+      "whatsNew": "Official-style package migration for this repository.",
+      "screenshots": []
     },
     {
       "name": "mapus",
