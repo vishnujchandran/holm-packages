@@ -1,0 +1,27 @@
+{
+  "name": "wastebin",
+  "title": "Wastebin",
+  "description": "A minimal pastebin ported from Rust to a Holm-native JavaScript app.",
+  "themeColor": "#2563eb",
+  "connectedAgents": false,
+  "ds": {
+    "indexes": {
+      "pastes": ["slug", "deleteToken", "expiresAt", "burnAfterRead"]
+    },
+    "search": {
+      "exclude": ["pastes"]
+    }
+  },
+  "web": {
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Content-Security-Policy": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'",
+          "Referrer-Policy": "strict-origin",
+          "X-Content-Type-Options": "nosniff"
+        }
+      }
+    ]
+  }
+}

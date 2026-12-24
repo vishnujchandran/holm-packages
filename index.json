@@ -88,6 +88,35 @@
       "access": "Anyone who can open the address can use guest pairing. Signing in lets a person's own devices discover each other, but peers still approve every file offer.",
       "whatsNew": "First official-style package migration for this repository.",
       "screenshots": []
+    },
+    {
+      "name": "wastebin",
+      "path": "wastebin",
+      "version": "3.9.0-holm.2",
+      "tag": "wastebin/v3.9.0-holm.2",
+      "h1": "h1:ms/OXkDJbsQtIFA7tN7T6VN+UYZ20RPmX86lO1Uo3EI=",
+      "recipe": "bfe7c9c21c4c359d",
+      "files": 5,
+      "size": 12982,
+      "title": "Wastebin",
+      "themeColor": "#2563eb",
+      "symbol": "M 6 2 L 15 2 L 20 7 L 20 22 L 6 22 Z M 14 4 L 14 8 L 18 8 Z M 8 12 L 18 12 L 18 14 L 8 14 Z M 8 16 L 18 16 L 18 18 L 8 18 Z M 8 8 L 12 8 L 12 10 L 8 10 Z",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "wastebin",
+        "maker": "Matthias Vogelgesang",
+        "url": "https://github.com/matze/wastebin.git",
+        "release": "3.9.0",
+        "license": "MIT"
+      },
+      "subtitle": "Minimal text paste sharing",
+      "category": "Productivity",
+      "featured": false,
+      "description": "Create short-lived text pastes for code, logs and notes on your own Holm node. This package ports the core wastebin workflow from Rust to Holm-native JavaScript storage.\n\nThe first Holm package focuses on text pastes, raw views, expiration, delete tokens and burn-after-read links. It does not include upstream's advanced highlighting, compression, QR codes or password encryption.",
+      "access": "Anyone who can open the address can create and read paste links. Delete links use an unguessable token returned when a paste is created.",
+      "whatsNew": "First Holm-native JavaScript port of the Rust wastebin pastebin workflow.",
+      "screenshots": []
     }
   ]
 }

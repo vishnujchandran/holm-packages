@@ -1,0 +1,39 @@
+{
+  "app": "wastebin",
+  "version": "3.9.0-holm.2",
+  "title": "Wastebin",
+  "description": "A minimal pastebin ported from Rust to a Holm-native JavaScript app.",
+  "themeColor": "#2563eb",
+  "upstream": {
+    "name": "wastebin",
+    "maker": "Matthias Vogelgesang",
+    "repo": "https://github.com/matze/wastebin.git",
+    "tag": "3.9.0",
+    "commit": "c829df9d116368459541b145350ea319d7a04b26",
+    "license": "MIT"
+  },
+  "changes": "The Rust Axum/SQLite server is not run on Holm. This package ports the core pastebin workflow to a Holm-native JavaScript Fetch handler with Holm app storage: create text pastes, view and raw routes, expiration, delete tokens, and burn-after-read. Advanced upstream features such as Rust syntax highlighting, zstd compression, QR codes, translations and password encryption are not included in this first Holm package.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/api/main.js": "holm/api/main.js",
+      "build/holm.json": "holm/holm.json",
+      "build/web/app.css": "holm/web/app.css"
+    },
+    "run": []
+  },
+  "copy": [
+    {
+      "from": "holm",
+      "to": "."
+    }
+  ],
+  "listing": {
+    "allowMissingScreenshots": true
+  },
+  "forbid": [
+    "google-analytics.com",
+    "plausible.io",
+    "fonts.googleapis.com"
+  ]
+}

@@ -11,6 +11,7 @@ This repo follows the official [`holmhq/packaged-apps`](https://github.com/holmh
 | [`apps/sharedrop/`](./apps/sharedrop/) | Official-style recipe | Direct browser-to-browser file transfer with optional Holm sign-in and confirmed pairing. |
 | [`apps/mapus/`](./apps/mapus/) | Official-style recipe | Shared maps and annotations with Holm sign-in. |
 | [`apps/actual/`](./apps/actual/) | Official-style recipe | Device-only Actual Budget browser preview. |
+| [`apps/wastebin/`](./apps/wastebin/) | Official-style recipe | Rust pastebin workflow ported to Holm-native JavaScript. |
 
 ## Install
 

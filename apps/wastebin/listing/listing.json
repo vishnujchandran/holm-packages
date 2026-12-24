@@ -1,0 +1,8 @@
+{
+  "subtitle": "Minimal text paste sharing",
+  "category": "Productivity",
+  "description": "Create short-lived text pastes for code, logs and notes on your own Holm node. This package ports the core wastebin workflow from Rust to Holm-native JavaScript storage.\n\nThe first Holm package focuses on text pastes, raw views, expiration, delete tokens and burn-after-read links. It does not include upstream's advanced highlighting, compression, QR codes or password encryption.",
+  "access": "Anyone who can open the address can create and read paste links. Delete links use an unguessable token returned when a paste is created.",
+  "whatsNew": "First Holm-native JavaScript port of the Rust wastebin pastebin workflow.",
+  "screenshots": []
+}
