@@ -9,8 +9,8 @@ This repo is being aligned with the official [`holmhq/packaged-apps`](https://gi
 | App | Status | Notes |
 | --- | --- | --- |
 | [`apps/sharedrop/`](./apps/sharedrop/) | Official-style recipe | Direct browser-to-browser file transfer with optional Holm sign-in and confirmed pairing. |
+| [`apps/mapus/`](./apps/mapus/) | Official-style recipe | Shared maps and annotations with Holm sign-in. |
 | [`actual/`](./actual/) | Legacy builder | Existing package builder retained during migration. |
-| [`mapus/`](./mapus/) | Legacy builder | Existing package builder retained during migration. |
 
 ## Install
 
@@ -72,6 +72,6 @@ Deploy only generated package folders such as `dist/<app>` or versioned release 
 
 ## Migration notes
 
-- `sharedrop` is the first official-style migration.
-- `actual` and `mapus` remain in `index.json` as legacy install entries until they are migrated.
+- `sharedrop` and `mapus` are official-style migrations.
+- `actual` remains in `index.json` as a legacy install entry until it is migrated.
 - Publishing release tags is a separate operator action; this repo update only prepares the structure and generated metadata.

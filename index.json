@@ -18,15 +18,31 @@
     {
       "name": "mapus",
       "path": "mapus",
-      "version": "0.1.0",
-      "tag": "mapus/v0.1.0",
-      "h1": "h1:MV8V4H5v8vakDS49TX4gz3MV/LkNa095vGsCBcf055c=",
-      "files": 76,
-      "size": 1113871,
+      "version": "0.1.0-holm.1",
+      "tag": "mapus/v0.1.0-holm.1",
+      "h1": "h1:vwz7w3pNHlGeDMsP2ADN0RI8S/CAjVE9NxVmAwPuw8Q=",
+      "recipe": "a96096a8192bdf09",
+      "files": 77,
+      "size": 1114253,
       "title": "Mapus",
-      "description": "Explore and annotate a shared map with Holm sign-in.",
       "themeColor": "#634ff1",
-      "symbol": "M 0 4.8 L 7.2 1.2 L 16.8 4.8 L 24 1.2 L 24 19.2 L 16.8 22.8 L 7.2 19.2 L 0 22.8 Z M 7.2 4.8 L 2.4 7.2 L 2.4 19.2 L 7.2 16.8 Z M 9.6 4.8 L 9.6 16.8 L 14.4 18.6 L 14.4 6.6 Z M 16.8 7.2 L 16.8 19.2 L 21.6 16.8 L 21.6 4.8 Z"
+      "symbol": "M 0 4.8 L 7.2 1.2 L 16.8 4.8 L 24 1.2 L 24 19.2 L 16.8 22.8 L 7.2 19.2 L 0 22.8 Z M 7.2 4.8 L 2.4 7.2 L 2.4 19.2 L 7.2 16.8 Z M 9.6 4.8 L 9.6 16.8 L 14.4 18.6 L 14.4 6.6 Z M 16.8 7.2 L 16.8 19.2 L 21.6 16.8 L 21.6 4.8 Z",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "Mapus",
+        "maker": "Alyssa X",
+        "url": "https://github.com/alyssaxuu/mapus.git",
+        "release": "holm-pinned-c1aa763",
+        "license": "MIT"
+      },
+      "subtitle": "Collaborative map annotation",
+      "category": "Productivity",
+      "featured": false,
+      "description": "Create shared maps, invite collaborators and mark places, paths and areas together. Holm provides sign-in, storage and realtime update hints while the adapted Mapus client runs in the browser.\n\nMaps are scoped to signed-in Holm members. Invite links grant access to a specific map, and annotations are stored in the app's Holm data store.",
+      "access": "Members sign in with their Holm account. A map owner can share an invite link for a specific map with another signed-in member.",
+      "whatsNew": "Official-style package migration for this repository.",
+      "screenshots": []
     },
     {
       "name": "sharedrop",

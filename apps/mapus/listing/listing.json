@@ -1,0 +1,8 @@
+{
+  "subtitle": "Collaborative map annotation",
+  "category": "Productivity",
+  "description": "Create shared maps, invite collaborators and mark places, paths and areas together. Holm provides sign-in, storage and realtime update hints while the adapted Mapus client runs in the browser.\n\nMaps are scoped to signed-in Holm members. Invite links grant access to a specific map, and annotations are stored in the app's Holm data store.",
+  "access": "Members sign in with their Holm account. A map owner can share an invite link for a specific map with another signed-in member.",
+  "whatsNew": "Official-style package migration for this repository.",
+  "screenshots": []
+}

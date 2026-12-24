@@ -32,10 +32,14 @@ export const browser = await chromium.launch({
 const outside = new Set(), errors = [], pages = [], said = []
 let passed = 0
 
-export async function visitor(app, session) {
+export async function visitor(app, session, options = {}) {
+  const allowedHosts = new Set(options.allowHosts || [])
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] })
   if (session) await context.addCookies([{ name: 'holm_session', value: session, url: at(app) }])
-  context.on('request', (request) => { const { protocol, hostname } = new URL(request.url()); if (/^(http|ws)/.test(protocol) && !hostname.endsWith('holm.localhost')) outside.add(request.url()) })
+  context.on('request', (request) => {
+    const { protocol, hostname } = new URL(request.url())
+    if (/^(http|ws)/.test(protocol) && !hostname.endsWith('holm.localhost') && !allowedHosts.has(hostname)) outside.add(request.url())
+  })
   const page = await context.newPage()
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (m) => m.type() === 'error' && said.push(m.text()))

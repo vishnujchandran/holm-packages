@@ -1,0 +1,57 @@
+{
+  "app": "mapus",
+  "version": "0.1.0-holm.1",
+  "title": "Mapus",
+  "description": "Explore and annotate a shared map with Holm sign-in.",
+  "themeColor": "#634ff1",
+  "upstream": {
+    "name": "Mapus",
+    "maker": "Alyssa X",
+    "repo": "https://github.com/alyssaxuu/mapus.git",
+    "tag": "holm-pinned-c1aa763",
+    "commit": "c1aa763bb6fabbbca00b45862512fff746107e72",
+    "license": "MIT",
+    "checkReleaseTag": false
+  },
+  "changes": "Upstream source is not edited. The package copies Holm-specific build files into the upstream checkout, replaces Firebase and Google sign-in with Holm auth, stores maps and annotations in Holm app storage, and serves the adapted client as a Holm App Spec v1 app.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/adapt.mjs": "holm/adapt.mjs",
+      "build/api/main.js": "holm/api/main.js",
+      "build/api/rooms.js": "holm/api/rooms.js",
+      "build/api/schema.js": "holm/api/schema.js",
+      "build/build.mjs": "holm/build.mjs",
+      "build/holm.json": "holm/holm.json",
+      "build/holm.symbol.svg": "holm/holm.symbol.svg",
+      "build/package.json": "holm/package.json",
+      "build/package-lock.json": "holm/package-lock.json",
+      "build/README.md": "holm/README.md",
+      "build/web-src/account.css": "holm/web-src/account.css",
+      "build/web-src/boot.js": "holm/web-src/boot.js",
+      "build/web-src/history.js": "holm/web-src/history.js",
+      "build/web-src/map-bindings.inc.js": "holm/web-src/map-bindings.inc.js",
+      "build/web-src/transport.js": "holm/web-src/transport.js"
+    },
+    "run": [
+      "npm ci --prefix holm --ignore-scripts",
+      "npm run --prefix holm build"
+    ]
+  },
+  "copy": [
+    {
+      "from": "build/holm",
+      "to": ".",
+      "skip": ["holm.generated.json"]
+    }
+  ],
+  "listing": {
+    "allowMissingScreenshots": true
+  },
+  "forbid": [
+    "firebase",
+    "google-signin",
+    "www.gstatic.com/firebasejs",
+    "randomuser.me"
+  ]
+}
