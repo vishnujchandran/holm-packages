@@ -1,2 +1,0 @@
-import{C as HyperFormula,S as dictionary,b as customFunctionsTranslations,v as CustomFunctionsPlugin}from"./MonthPicker.CuGgudN7.chunk.js";function bootstrapHyperFormula(){HyperFormula.getRegisteredLanguagesCodes().includes(`enUS`)||HyperFormula.registerLanguage(`enUS`,dictionary),HyperFormula.registerFunctionPlugin(CustomFunctionsPlugin,customFunctionsTranslations)}export{bootstrapHyperFormula as t};
-//# sourceMappingURL=bootstrapHyperFormula.DlZglCON.chunk.js.map

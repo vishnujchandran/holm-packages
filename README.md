@@ -1,8 +1,8 @@
 # holm-packages
 
-Clean Holm package recipes and builders for upstream open-source apps.
+Clean Holm package recipes for upstream open-source apps.
 
-This repo is being aligned with the official [`holmhq/packaged-apps`](https://github.com/holmhq/packaged-apps) model: upstream projects stay pinned and untouched, Holm-specific files live beside recipes, and generated App Spec v1 packages can be installed with `holm app install`.
+This repo follows the official [`holmhq/packaged-apps`](https://github.com/holmhq/packaged-apps) model: upstream projects stay pinned and untouched, Holm-specific files live under `apps/<name>/`, and generated App Spec v1 packages can be installed with `holm app install`.
 
 ## Packages
 
@@ -29,6 +29,8 @@ holm @<peer> app install github.com/vishnujchandran/holm-packages/sharedrop@shar
 ```
 
 ## Official-style workflow
+
+See [`docs/packaging.md`](./docs/packaging.md) for the packaging guide.
 
 Migrated apps live under `apps/<name>/`:
 
@@ -58,20 +60,18 @@ holm license show
 HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs sharedrop
 ```
 
-## Legacy builders
+Deploy only generated package folders such as `dist/<app>` or app release tags. Never deploy a recipe directory.
 
-The original app folders remain during migration:
+## Repository shape
+
+This repository intentionally keeps source recipes and generated artifacts separate:
 
 ```text
-actual/
-sharedrop/
-mapus/
+apps/          # app recipes, Holm adapters, listings and browser tests
+scripts/       # build/check/test/release helpers
+docs/          # packaging notes
+dist/          # generated locally; ignored by git
+work/          # fetched upstream source; ignored by git
 ```
 
-Deploy only generated package folders such as `dist/<app>` or versioned release folders. Never deploy a builder root.
-
-## Migration notes
-
-- `sharedrop`, `mapus` and `actual` are official-style migrations.
-- The original root-level app folders remain as legacy/reference builders until they are intentionally removed.
-- Publishing release tags is a separate operator action; this repo update only prepares the structure and generated metadata.
+Publishing release tags is a separate operator action; this repo does not keep zip release artifacts.

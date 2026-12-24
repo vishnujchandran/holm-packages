@@ -1,8 +1,0 @@
-:root { color-scheme: light dark; font: 100%/1.5 system-ui,sans-serif; }
-body { display:grid; place-items:center; min-height:100svh; margin:0; background:light-dark(#f7fafc,#202029); color:light-dark(#272630,#f7fafc); }
-main { text-align:center; width:min(24rem,calc(100% - 3rem)); }
-h1 { font-size:1.875rem; margin:.75rem 0 .25rem; }
-p { margin:.5rem 0 1.5rem; }
-nav { display:flex; justify-content:center; gap:.75rem; }
-a,button { display:inline-block; padding:.6rem 1rem; font:inherit; color:inherit; border:1px solid currentColor; border-radius:4px; background:transparent; cursor:pointer; text-decoration:none; }
-a:focus-visible,button:focus-visible { outline-offset:3px; }
