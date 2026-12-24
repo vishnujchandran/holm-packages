@@ -1,0 +1,54 @@
+{
+  "app": "sharedrop",
+  "version": "0.1.0-holm.1",
+  "title": "ShareDrop",
+  "description": "Direct browser-to-browser file transfer with optional sign-in and confirmed pairing.",
+  "themeColor": "#00934a",
+  "upstream": {
+    "name": "ShareDrop",
+    "maker": "LimeWire",
+    "repo": "https://github.com/LimeWireOfficial/sharedrop.io",
+    "tag": "holm-pinned-c1809a1",
+    "commit": "c1809a1333f5bd078ed20078eea8095585f6bae4",
+    "license": "MIT",
+    "checkReleaseTag": false
+  },
+  "changes": "Upstream source is not edited. The package copies Holm-specific build files into the upstream checkout, replaces upstream signaling with Holm API and realtime behavior, removes upstream cloud-link/signaling dependencies, and adds optional Holm sign-in with confirmed pairing.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/account.svg": "holm/account.svg",
+      "build/adapt-client.mjs": "holm/adapt-client.mjs",
+      "build/api/guest-mail.js": "holm/api/guest-mail.js",
+      "build/api/main.js": "holm/api/main.js",
+      "build/api/signaling.js": "holm/api/signaling.js",
+      "build/api/wire.js": "holm/api/wire.js",
+      "build/boot.js": "holm/boot.js",
+      "build/build.mjs": "holm/build.mjs",
+      "build/guide.html": "holm/guide.html",
+      "build/holm.css": "holm/holm.css",
+      "build/holm.json": "holm/holm.json",
+      "build/notices/QRCode-MIT.txt": "holm/notices/QRCode-MIT.txt",
+      "build/README.md": "holm/README.md",
+      "build/transport.js": "holm/transport.js"
+    },
+    "run": [
+      "node holm/build.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "build/holm",
+      "to": ".",
+      "skip": ["holm.generated.json"]
+    }
+  ],
+  "listing": {
+    "allowMissingScreenshots": true
+  },
+  "forbid": [
+    "sharedrop.io/server",
+    "www.google-analytics.com",
+    "google-analytics.com"
+  ]
+}

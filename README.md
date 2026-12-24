@@ -1,41 +1,77 @@
 # holm-packages
 
-Clean Holm package builders for upstream open-source apps.
+Clean Holm package recipes and builders for upstream open-source apps.
 
-This repo keeps upstream projects untouched. Each folder builds a Holm App Spec v1 deployable package from a separate upstream checkout or build artifact.
+This repo is being aligned with the official [`holmhq/packaged-apps`](https://github.com/holmhq/packaged-apps) model: upstream projects stay pinned and untouched, Holm-specific files live beside recipes, and generated App Spec v1 packages can be installed with `holm app install`.
 
 ## Packages
 
-- [`actual/`](./actual/) — Actual Budget package builder for Holm
-- [`sharedrop/`](./sharedrop/) — ShareDrop package builder for Holm
-- [`mapus/`](./mapus/) — Mapus package builder for Holm
+| App | Status | Notes |
+| --- | --- | --- |
+| [`apps/sharedrop/`](./apps/sharedrop/) | Official-style recipe | Direct browser-to-browser file transfer with optional Holm sign-in and confirmed pairing. |
+| [`actual/`](./actual/) | Legacy builder | Existing package builder retained during migration. |
+| [`mapus/`](./mapus/) | Legacy builder | Existing package builder retained during migration. |
 
-## One-command install
+## Install
 
-These apps are published as ready-to-deploy folders under `<app>/v<version>` and indexed by `index.json`.
-
-```sh
-holm @<peer> app install github.com/vishnujchandran/holm-packages/actual@v0.1.0 --host <host>
-holm @<peer> app install github.com/vishnujchandran/holm-packages/sharedrop@v0.1.0 --host <host>
-holm @<peer> app install github.com/vishnujchandran/holm-packages/mapus@v0.1.0 --host <host>
-```
-
-Without a ref, Holm reads `index.json` and uses the indexed version for that app:
+The repository index lists the current installable package versions.
 
 ```sh
+holm @<peer> app install github.com/vishnujchandran/holm-packages/sharedrop --host <host>
 holm @<peer> app install github.com/vishnujchandran/holm-packages/actual --host <host>
+holm @<peer> app install github.com/vishnujchandran/holm-packages/mapus --host <host>
 ```
 
-## Builder pattern
+For explicit versions, use the tag from `index.json`, for example:
+
+```sh
+holm @<peer> app install github.com/vishnujchandran/holm-packages/sharedrop@sharedrop/v0.1.0-holm.1 --host <host>
+```
+
+## Official-style workflow
+
+Migrated apps live under `apps/<name>/`:
 
 ```text
-upstream-project/       # fetched/pinned separately, untouched
-holm-packages/<app>/    # Holm-only package builder and releases
-  upstream.lock.json    # pinned upstream repo/commit
-  holm/                 # Holm source/config/API files
-  scripts/              # fetch/build/package scripts
-  dist/holm/            # generated output; not committed
-  v0.1.0/               # ready-to-install release folder
+apps/<name>/
+  recipe.json        # pinned upstream, build steps, copy rules
+  build/             # Holm-specific files copied into upstream before build
+  overlay/           # optional final app overlay
+  test/              # browser tests for disposable Holm node
+  listing/           # store metadata, icon, screenshots
+  README.md          # package notes
 ```
 
-Deploy only generated `dist/holm` or a versioned release folder, never a builder root.
+Build and validate a migrated app:
+
+```sh
+node scripts/check.mjs sharedrop
+node scripts/build.mjs sharedrop
+holm app validate dist/sharedrop --spec-v1
+node scripts/index.mjs
+```
+
+Runtime browser verification, when a disposable Holm node is acceptable, requires explicit local license acceptance:
+
+```sh
+holm license show
+HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs sharedrop
+```
+
+## Legacy builders
+
+The original app folders remain during migration:
+
+```text
+actual/
+sharedrop/
+mapus/
+```
+
+Deploy only generated package folders such as `dist/<app>` or versioned release folders. Never deploy a builder root.
+
+## Migration notes
+
+- `sharedrop` is the first official-style migration.
+- `actual` and `mapus` remain in `index.json` as legacy install entries until they are migrated.
+- Publishing release tags is a separate operator action; this repo update only prepares the structure and generated metadata.

@@ -16,18 +16,6 @@
       "symbol": "M 1.129843 23.309892 L 12.03672 0.145425 C 12.07831 0.056842 12.167272 0.000203 12.265132 0 L 12.743296 0 C 12.839866 0.000226 12.927878 0.055426 12.970127 0.142264 L 20.006643 14.597827 L 22.212519 13.748987 C 22.275189 13.724804 22.344904 13.726546 22.406288 13.753828 C 22.467672 13.781109 22.515681 13.83169 22.539726 13.894412 L 23.126168 15.421375 C 23.176092 15.551445 23.111422 15.697396 22.981533 15.747791 L 20.947164 16.530241 L 23.456536 21.686506 C 23.517861 21.812 23.465846 21.963448 23.340354 22.024778 L 21.869506 22.740048 C 21.744012 22.801373 21.592565 22.749357 21.531235 22.623866 L 18.941247 17.302416 L 1.569279 23.983273 C 1.50601 24.007503 1.435665 24.005334 1.374008 23.977254 C 1.312351 23.949174 1.264537 23.897531 1.241283 23.833897 L 1.121149 23.503529 C 1.097969 23.440494 1.100812 23.370828 1.129053 23.309892 Z M 12.528319 4.127225 L 4.853988 20.425893 L 18.000726 15.369212 Z M 17.441946 10.778839 L 18.178556 12.789498 L 1.420693 18.934496 C 1.289752 18.98229 1.144826 18.915129 1.096648 18.784329 L 0.533126 17.247882 C 0.485332 17.116941 0.552493 16.972015 0.683293 16.923837 Z"
     },
     {
-      "name": "sharedrop",
-      "path": "sharedrop",
-      "version": "0.1.0",
-      "tag": "sharedrop/v0.1.0",
-      "h1": "h1:eKzNO+gjC9NydQMoQiowlDzOFWr9k0dFOWHNIF/qCtc=",
-      "files": 34,
-      "size": 632675,
-      "title": "ShareDrop",
-      "description": "Direct browser-to-browser file transfer with optional sign-in and confirmed pairing.",
-      "themeColor": "#00934a"
-    },
-    {
       "name": "mapus",
       "path": "mapus",
       "version": "0.1.0",
@@ -39,6 +27,35 @@
       "description": "Explore and annotate a shared map with Holm sign-in.",
       "themeColor": "#634ff1",
       "symbol": "M 0 4.8 L 7.2 1.2 L 16.8 4.8 L 24 1.2 L 24 19.2 L 16.8 22.8 L 7.2 19.2 L 0 22.8 Z M 7.2 4.8 L 2.4 7.2 L 2.4 19.2 L 7.2 16.8 Z M 9.6 4.8 L 9.6 16.8 L 14.4 18.6 L 14.4 6.6 Z M 16.8 7.2 L 16.8 19.2 L 21.6 16.8 L 21.6 4.8 Z"
+    },
+    {
+      "name": "sharedrop",
+      "path": "sharedrop",
+      "version": "0.1.0-holm.1",
+      "tag": "sharedrop/v0.1.0-holm.1",
+      "h1": "h1:jW4v/s8zMIeYCB5I2W05iDdp6P4aEqC1Pf1BFvS5bUE=",
+      "recipe": "c83913bac3d825c0",
+      "files": 25,
+      "size": 370913,
+      "title": "ShareDrop",
+      "themeColor": "#00934a",
+      "symbol": "M 6 3 L 18 3 C 19.656854 3 21 4.343146 21 6 L 21 18 C 21 19.656854 19.656854 21 18 21 L 6 21 C 4.343146 21 3 19.656854 3 18 L 3 6 C 3 4.343146 4.343146 3 6 3 Z M 7 7 L 7 10 L 9 10 L 9 8.414214 L 11.292893 10.707107 L 12.707107 9.292893 L 10.414214 7 L 12 7 L 12 5 L 7 5 Z M 15 8.414214 L 15 10 L 17 10 L 17 7 L 12 7 L 12 9 L 13.585786 9 L 11.292893 11.292893 L 12.707107 12.707107 Z M 11.292893 13.292893 L 9 15.585786 L 9 14 L 7 14 L 7 17 L 12 17 L 12 15 L 10.414214 15 L 12.707107 12.707107 Z M 15 15.585786 L 12.707107 13.292893 L 11.292893 14.707107 L 13.585786 17 L 12 17 L 12 19 L 17 19 L 17 14 L 15 14 Z",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "ShareDrop",
+        "maker": "LimeWire",
+        "url": "https://github.com/LimeWireOfficial/sharedrop.io",
+        "release": "holm-pinned-c1809a1",
+        "license": "MIT"
+      },
+      "subtitle": "Send files between browsers",
+      "category": "Productivity",
+      "featured": false,
+      "description": "Send files directly from one browser to another with pairing codes and explicit receiver approval. Holm provides the app shell, optional sign-in and signaling; file bytes stay on the browsers' data channel.\n\nGuests can pair with a short code. Signed-in devices on the same Holm account can discover each other, while different accounts still need explicit pairing.",
+      "access": "Anyone who can open the address can use guest pairing. Signing in lets a person's own devices discover each other, but peers still approve every file offer.",
+      "whatsNew": "First official-style package migration for this repository.",
+      "screenshots": []
     }
   ]
 }

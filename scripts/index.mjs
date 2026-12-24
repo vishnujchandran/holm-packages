@@ -1,65 +1,58 @@
 #!/usr/bin/env node
-import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, posix } from 'node:path';
+// Refresh index.json from official-style recipes and built dist/<app> folders.
+import { statSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { apps, at, digest, listing, recipe, sha256, walk } from './recipes.mjs'
 
-const root = new URL('..', import.meta.url).pathname;
-const apps = ['actual', 'sharedrop', 'mapus'];
-const version = '0.1.0';
+const repository = 'github.com/vishnujchandran/holm-packages'
+const previous = existsSync(at('index.json')) ? JSON.parse(readFileSync(at('index.json'), 'utf8')) : { apps: [] }
+const migrated = new Set(apps())
+const entries = previous.apps.filter((app) => !migrated.has(app.name))
 
-function walk(dir, base = '') {
-  const out = [];
-  for (const name of readdirSync(dir).sort()) {
-    if (name === 'node_modules' || name.endsWith('.log')) continue;
-    if (name.startsWith('.') && base !== '.well-known') continue;
-    const rel = base ? posix.join(base, name) : name;
-    const path = join(dir, name);
-    const st = statSync(path);
-    if (st.isDirectory()) out.push(...walk(path, rel));
-    else if (st.isFile()) out.push(rel);
+for (const app of apps()) {
+  const r = recipe(app)
+  const dir = at('dist', app)
+  if (!existsSync(dir)) {
+    console.warn(`Skipping ${app}: dist/${app} does not exist; run node scripts/build.mjs ${app}`)
+    continue
   }
-  return out;
+  const files = walk(dir).filter((f) => !f.split('/').some((p) => p.startsWith('.') || p === 'node_modules') && !f.endsWith('.log'))
+  files.sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)))
+  const h1 = 'h1:' + sha256(files.map((f) => `${sha256(readFileSync(join(dir, f))).toString('hex')}  ${f}\n`).join('')).toString('base64')
+  const base = {
+    name: app,
+    path: app,
+    version: r.version,
+    tag: `${app}/v${r.version}`,
+    h1,
+    recipe: digest(app),
+    files: files.length,
+    size: files.reduce((n, f) => n + statSync(join(dir, f)).size, 0),
+  }
+  let listed = {}
+  try {
+    listed = listing(app)
+  } catch {
+    const holm = JSON.parse(readFileSync(join(dir, 'holm.json'), 'utf8'))
+    listed = {
+      title: holm.title ?? r.title,
+      themeColor: holm.themeColor ?? r.themeColor,
+      maker: 'Holm',
+      packaged: true,
+      original: { name: r.upstream.name, maker: r.upstream.maker, url: r.upstream.repo, release: r.upstream.tag, license: r.upstream.license },
+      subtitle: '',
+      category: '',
+      featured: false,
+      description: r.description,
+      access: '',
+      whatsNew: '',
+      screenshots: [],
+    }
+  }
+  entries.push({ ...base, ...listed })
 }
 
-function hashDir(dir) {
-  const files = walk(dir);
-  const lines = [];
-  let size = 0;
-  for (const file of files) {
-    const bytes = readFileSync(join(dir, file));
-    size += bytes.length;
-    lines.push(`${createHash('sha256').update(bytes).digest('hex')}  ${file}\n`);
-  }
-  const h1 = `h1:${createHash('sha256').update(lines.sort().join('')).digest('base64')}`;
-  return { h1, files: files.length, size };
-}
-
-const index = {
-  schema: 1,
-  repository: 'github.com/vishnujchandran/holm-packages',
-  apps: apps.map(name => {
-    const dir = join(root, name, `v${version}`);
-    const config = JSON.parse(readFileSync(join(dir, 'holm.json'), 'utf8'));
-    const symbolPath = join(dir, 'holm.symbol.svg');
-    let symbol = null;
-    try {
-      const svg = readFileSync(symbolPath, 'utf8');
-      symbol = svg.match(/<path d="([^"]+)"/)?.[1] ?? null;
-    } catch {}
-    return {
-      name,
-      path: name,
-      version,
-      tag: `${name}/v${version}`,
-      ...hashDir(dir),
-      title: config.title ?? config.name ?? name,
-      description: config.description ?? '',
-      themeColor: config.themeColor ?? '#2563eb',
-      ...(symbol ? { symbol } : {}),
-    };
-  }),
-};
-
-writeFileSync(join(root, 'index.json'), JSON.stringify(index, null, 2) + '\n');
-console.log('Wrote index.json');
-for (const app of index.apps) console.log(`${app.name}@${app.version} ${app.h1}`);
+const index = { schema: 1, repository, apps: entries.sort((a, b) => a.name.localeCompare(b.name)) }
+writeFileSync(at('index.json'), JSON.stringify(index, null, 2) + '\n')
+console.log(`Wrote index.json with ${entries.length} app(s)`)
+for (const app of entries) console.log(`${app.name}@${app.version} ${app.h1}`)

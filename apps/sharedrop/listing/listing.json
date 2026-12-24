@@ -1,0 +1,8 @@
+{
+  "subtitle": "Send files between browsers",
+  "category": "Productivity",
+  "description": "Send files directly from one browser to another with pairing codes and explicit receiver approval. Holm provides the app shell, optional sign-in and signaling; file bytes stay on the browsers' data channel.\n\nGuests can pair with a short code. Signed-in devices on the same Holm account can discover each other, while different accounts still need explicit pairing.",
+  "access": "Anyone who can open the address can use guest pairing. Signing in lets a person's own devices discover each other, but peers still approve every file offer.",
+  "whatsNew": "First official-style package migration for this repository.",
+  "screenshots": []
+}

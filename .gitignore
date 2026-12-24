@@ -1,0 +1,7 @@
+node_modules/
+work/
+dist/
+.node/
+.DS_Store
+*.log
+release/
