@@ -7,6 +7,10 @@ function json(value, status = 200) {
   return new Response(JSON.stringify(value), { status, headers: JSON_HEADERS });
 }
 
+function absoluteUrl(requestUrl, target) {
+  return new URL(target, requestUrl).toString();
+}
+
 function error(status, message) {
   return json({ code: status, message }, status);
 }
@@ -285,16 +289,20 @@ async function route(request, env) {
   if (pathname === "/api/holm/session") {
     const member = getMember(env);
     const returnPath = url.searchParams.get("return") || "/";
-    if (!member) return json({ loginUrl: env.holm.auth.getLoginURL(returnPath) });
-    return json({ user: userFromMember(member), accountUrl: env.holm.auth.getAccountURL(returnPath), logoutUrl: env.holm.auth.getLogoutURL() });
+    if (!member) return json({ loginUrl: absoluteUrl(request.url, env.holm.auth.getLoginURL(returnPath)) });
+    return json({
+      user: userFromMember(member),
+      accountUrl: absoluteUrl(request.url, env.holm.auth.getAccountURL(returnPath)),
+      logoutUrl: absoluteUrl(request.url, env.holm.auth.getLogoutURL()),
+    });
   }
 
   if (pathname === "/api/holm/login") {
-    return Response.redirect(env.holm.auth.getLoginURL(url.searchParams.get("return") || "/"), 302);
+    return Response.redirect(absoluteUrl(request.url, env.holm.auth.getLoginURL(url.searchParams.get("return") || "/")), 302);
   }
 
   if (pathname === "/api/holm/logout") {
-    return Response.redirect(env.holm.auth.getLogoutURL(), 303);
+    return Response.redirect(absoluteUrl(request.url, env.holm.auth.getLogoutURL()), 303);
   }
 
   if (pathname === "/api/holm/users:get") {
