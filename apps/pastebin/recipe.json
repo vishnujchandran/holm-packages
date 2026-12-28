@@ -1,7 +1,7 @@
 {
-  "app": "wastebin",
-  "version": "3.9.0-holm.2",
-  "title": "Wastebin",
+  "app": "pastebin",
+  "version": "3.9.0-holm.3",
+  "title": "Paste Bin",
   "description": "A minimal pastebin ported from Rust to a Holm-native JavaScript app.",
   "themeColor": "#2563eb",
   "upstream": {

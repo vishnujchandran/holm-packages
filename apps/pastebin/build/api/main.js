@@ -53,7 +53,7 @@ ${body}
 </html>`, { headers: htmlHeaders })
 }
 function notFound() {
-  return page('Paste not found', `<main class="panel"><a class="brand" href="/">Wastebin</a><h1>Paste not found</h1><p>The paste does not exist or has expired.</p><p><a href="/">Create a new paste</a></p></main>`)
+  return page('Paste not found', `<main class="panel"><a class="brand" href="/">Paste Bin</a><h1>Paste not found</h1><p>The paste does not exist or has expired.</p><p><a href="/">Create a new paste</a></p></main>`)
 }
 function findPaste(ds, slug) {
   const paste = ds.findOne('pastes', { slug })
@@ -121,14 +121,14 @@ function renderPaste(paste, url) {
   const title = paste.title || paste.slug
   const expires = paste.expiresAt ? new Date(paste.expiresAt).toISOString() : 'never'
   return page(title, `<main class="paste">
-<nav><a class="brand" href="/">Wastebin</a><span class="muted">${escapeHtml(paste.slug)}</span></nav>
+<nav><a class="brand" href="/">Paste Bin</a><span class="muted">${escapeHtml(paste.slug)}</span></nav>
 <header><h1>${escapeHtml(title)}</h1><p>Expires: ${escapeHtml(expires)}${paste.burnAfterRead ? ' · burn after read' : ''}</p></header>
 <pre><code>${escapeHtml(paste.text)}</code></pre>
 <footer><a href="/${escapeHtml(paste.slug)}/raw">raw</a><a href="/${escapeHtml(paste.slug)}">permalink</a></footer>
 </main>`)
 }
 function home() {
-  return page('Wastebin', `<main class="home">
+  return page('Paste Bin', `<main class="home">
 <section class="hero"><p class="eyebrow">Rust idea, Holm-native JavaScript port</p><h1>Share text without leaving your node.</h1><p>Create short-lived pastes for code, logs and notes. No external services, no database to run, no container.</p></section>
 <form method="post" action="/api/pastes" class="composer">
 <label>Title <input name="title" maxlength="120" placeholder="optional"></label>
@@ -152,7 +152,7 @@ export default {
       if (!paste) return notFound()
       if (url.searchParams.get('delete') && url.searchParams.get('delete') === paste.deleteToken) {
         ds.delete('pastes', { id: paste.id })
-        return page('Paste deleted', `<main class="panel"><a class="brand" href="/">Wastebin</a><h1>Paste deleted</h1><p><a href="/">Create another paste</a></p></main>`)
+        return page('Paste deleted', `<main class="panel"><a class="brand" href="/">Paste Bin</a><h1>Paste deleted</h1><p><a href="/">Create another paste</a></p></main>`)
       }
       if (match[2] === 'raw') return new Response(paste.text, { headers: { ...security, 'Content-Type': 'text/plain; charset=utf-8' } })
       if (paste.burnAfterRead) ds.delete('pastes', { id: paste.id })

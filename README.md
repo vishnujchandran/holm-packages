@@ -11,7 +11,7 @@ This repo follows the official [`holmhq/packaged-apps`](https://github.com/holmh
 | [`apps/sharedrop/`](./apps/sharedrop/) | Official-style recipe | Direct browser-to-browser file transfer with optional Holm sign-in and confirmed pairing. |
 | [`apps/mapus/`](./apps/mapus/) | Official-style recipe | Shared maps and annotations with Holm sign-in. |
 | [`apps/actual/`](./apps/actual/) | Official-style recipe | Device-only Actual Budget browser preview. |
-| [`apps/wastebin/`](./apps/wastebin/) | Official-style recipe | Rust pastebin workflow ported to Holm-native JavaScript. |
+| [`apps/pastebin/`](./apps/pastebin/) | Official-style recipe | Rust pastebin workflow ported to Holm-native JavaScript. |
 
 ## Install
 
@@ -21,6 +21,7 @@ The repository index lists the current installable package versions.
 holm @<peer> app install github.com/vishnujchandran/holm-packages/sharedrop --host <host>
 holm @<peer> app install github.com/vishnujchandran/holm-packages/actual --host <host>
 holm @<peer> app install github.com/vishnujchandran/holm-packages/mapus --host <host>
+holm @<peer> app install github.com/vishnujchandran/holm-packages/pastebin --host <host>
 ```
 
 For explicit versions, use the tag from `index.json`, for example:

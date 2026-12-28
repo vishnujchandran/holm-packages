@@ -1,12 +1,12 @@
 import { at, visitor, until, finish } from '../../../scripts/browser.mjs'
 
-const page = await visitor('wastebin')
-await page.goto(at('wastebin'))
+const page = await visitor('pastebin')
+await page.goto(at('pastebin'))
 await until(() => page.getByRole('button', { name: 'Create paste' }).isVisible(), 'shows paste composer')
 await page.getByLabel('Title').fill('Holm paste test')
-await page.getByLabel('Paste').fill('hello from Holm wastebin')
+await page.getByLabel('Paste').fill('hello from Holm pastebin')
 await page.getByRole('button', { name: 'Create paste' }).click()
-await until(() => page.getByText('hello from Holm wastebin').isVisible(), 'shows created paste')
+await until(() => page.getByText('hello from Holm pastebin').isVisible(), 'shows created paste')
 await page.getByRole('link', { name: 'raw' }).click()
-await until(() => page.getByText('hello from Holm wastebin').isVisible(), 'serves raw paste')
+await until(() => page.getByText('hello from Holm pastebin').isVisible(), 'serves raw paste')
 await finish()

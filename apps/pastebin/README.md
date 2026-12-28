@@ -1,6 +1,6 @@
-# Wastebin for Holm
+# Paste Bin for Holm
 
-[wastebin](https://github.com/matze/wastebin) is a minimal pastebin written in Rust. This package ports the core workflow to a Holm-native JavaScript app instead of running the Rust Axum/SQLite server.
+Paste Bin is a Holm-native pastebin package based on [wastebin](https://github.com/matze/wastebin), a minimal pastebin written in Rust. This package ports the core workflow to JavaScript app storage instead of running the Rust Axum/SQLite server.
 
 ## Works on Holm
 

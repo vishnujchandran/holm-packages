@@ -1,6 +1,6 @@
 {
-  "name": "wastebin",
-  "title": "Wastebin",
+  "name": "pastebin",
+  "title": "Paste Bin",
   "description": "A minimal pastebin ported from Rust to a Holm-native JavaScript app.",
   "themeColor": "#2563eb",
   "connectedAgents": false,
