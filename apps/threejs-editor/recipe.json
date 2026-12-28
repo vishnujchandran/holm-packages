@@ -1,6 +1,6 @@
 {
   "app": "threejs-editor",
-  "version": "0.187.0-holm.1",
+  "version": "0.187.0-holm.2",
   "title": "three.js Editor",
   "description": "Browser-based 3D scene editing with optional member-private Holm saves.",
   "themeColor": "#eeeeee",

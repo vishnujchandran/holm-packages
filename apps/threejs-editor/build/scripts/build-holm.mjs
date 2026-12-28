@@ -36,6 +36,8 @@ copy( path.join( root, 'build' ), path.join( web, 'build' ) );
 copy( path.join( root, 'examples', 'jsm' ), path.join( web, 'examples', 'jsm' ) );
 copy( path.join( root, 'examples', 'fonts' ), path.join( web, 'examples', 'fonts' ) );
 copy( path.join( root, 'examples', 'files' ), path.join( web, 'files' ) );
+copy( path.join( root, 'files', 'favicon.ico' ), path.join( web, 'files', 'favicon.ico' ) );
+copy( path.join( root, 'files', 'favicon_white.ico' ), path.join( web, 'files', 'favicon_white.ico' ) );
 copy( path.join( root, 'LICENSE' ), path.join( out, 'LICENSE.threejs' ) );
 copy( path.join( root, 'holm-src', 'holm.json' ), path.join( out, 'holm.json' ) );
 copy( path.join( root, 'holm-src', 'main.js' ), path.join( out, 'api', 'main.js' ) );
