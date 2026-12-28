@@ -33,6 +33,8 @@ interface RequestWithHeader {
 const RETRY_HEADER = "X-Retry";
 const RETRY_HEADER_VALUE = "true";
 
+export const useHolmAdapter = import.meta.env.VITE_BACKEND === "holm";
+
 // ============================================================================
 // Token Refresh State Management
 // ============================================================================
@@ -82,7 +84,7 @@ const refreshTransport = createConnectTransport({
 const refreshAuthClient = createClient(AuthService, refreshTransport);
 
 async function doRefreshAccessToken(): Promise<void> {
-  const response = await refreshAuthClient.refreshToken({});
+  const response = useHolmAdapter ? await holmAuthServiceClient.refreshToken({}) : await refreshAuthClient.refreshToken({});
 
   if (!response.accessToken) {
     throw new ConnectError("Refresh token response missing access token", Code.Internal);
@@ -134,7 +136,7 @@ async function refreshAndGetAccessToken(): Promise<string> {
 export async function getRequestToken(): Promise<string | null> {
   let token = getAccessToken();
   if (!token) {
-    if (!hasStoredToken()) return null;
+    if (!useHolmAdapter && !hasStoredToken()) return null;
     try {
       token = await refreshAndGetAccessToken();
     } catch {
@@ -197,8 +199,6 @@ const transport = createConnectTransport({
   fetch: fetchWithCredentials,
   interceptors: [authInterceptor],
 });
-
-export const useHolmAdapter = import.meta.env.VITE_BACKEND === "holm";
 
 // The Holm adapter is an opt-in compatibility backend. Keep the exported client
 // surface typed like the generated Connect clients so the normal Memos build and
