@@ -146,6 +146,35 @@
       "access": "Anyone who can open the address can use guest pairing. Signing in lets a person's own devices discover each other, but peers still approve every file offer.",
       "whatsNew": "First official-style package migration for this repository.",
       "screenshots": []
+    },
+    {
+      "name": "threejs-editor",
+      "path": "threejs-editor",
+      "version": "0.187.0-holm.1",
+      "tag": "threejs-editor/v0.187.0-holm.1",
+      "h1": "h1:ihMmZaAv0fwJXckBidVfo+5yUb9YofRK0kJT/kwjtz0=",
+      "recipe": "2825b568ef712c07",
+      "files": 698,
+      "size": 19915690,
+      "title": "three.js Editor",
+      "themeColor": "#eeeeee",
+      "symbol": "M 12 2 L 21 7 L 21 17 L 12 22 L 3 17 L 3 7 Z M 12 4.3 L 6 7.6 L 12 10.9 L 18 7.6 Z M 5 9.4 L 5 15.8 L 11 19.1 L 11 12.7 Z M 13 12.7 L 13 19.1 L 19 15.8 L 19 9.4 Z",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "three.js",
+        "maker": "three.js authors",
+        "url": "https://github.com/mrdoob/three.js.git",
+        "release": "dev-ea24abb",
+        "license": "MIT"
+      },
+      "subtitle": "Browser 3D scene editor",
+      "category": "Creative",
+      "featured": false,
+      "description": "Create and inspect three.js scenes in the browser with the upstream three.js Editor. Holm adds sign-in awareness and optional member-private save sync without changing the editor's local-first workflow.\n\nGuests can use the normal editor locally. Signed-in members get one private Holm save slot that can reopen on another browser session for the same member.",
+      "access": "Anyone who can open the address can use the editor locally. Holm private save/load requires sign-in and is scoped to the signed-in member.",
+      "whatsNew": "First Holm package of the three.js Editor with a Holm account control and member-private save sync.",
+      "screenshots": []
     }
   ]
 }

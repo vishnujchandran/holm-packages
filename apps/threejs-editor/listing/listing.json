@@ -1,0 +1,8 @@
+{
+  "subtitle": "Browser 3D scene editor",
+  "category": "Creative",
+  "description": "Create and inspect three.js scenes in the browser with the upstream three.js Editor. Holm adds sign-in awareness and optional member-private save sync without changing the editor's local-first workflow.\n\nGuests can use the normal editor locally. Signed-in members get one private Holm save slot that can reopen on another browser session for the same member.",
+  "access": "Anyone who can open the address can use the editor locally. Holm private save/load requires sign-in and is scoped to the signed-in member.",
+  "whatsNew": "First Holm package of the three.js Editor with a Holm account control and member-private save sync.",
+  "screenshots": []
+}

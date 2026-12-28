@@ -1,0 +1,46 @@
+{
+  "app": "threejs-editor",
+  "version": "0.187.0-holm.1",
+  "title": "three.js Editor",
+  "description": "Browser-based 3D scene editing with optional member-private Holm saves.",
+  "themeColor": "#eeeeee",
+  "upstream": {
+    "name": "three.js",
+    "maker": "three.js authors",
+    "repo": "https://github.com/mrdoob/three.js.git",
+    "tag": "dev-ea24abb",
+    "commit": "ea24abbcb6bccaa9ffcfa053a469b460f10a5567",
+    "license": "MIT",
+    "checkReleaseTag": false
+  },
+  "changes": "The upstream browser editor is packaged as a Holm App Spec v1 app. The adapter adds a Holm account control and optional member-private autosave using Holm member KV storage while preserving the editor's local IndexedDB autosave and import/export formats. This package does not add multi-project dashboards, public sharing or collaborative editing.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/holm-src/holm.json": "holm-src/holm.json",
+      "build/holm-src/main.js": "holm-src/main.js",
+      "build/holm-src/README.md": "holm-src/README.md",
+      "build/scripts/build-holm.mjs": "scripts/build-holm.mjs",
+      "build/editor/index.html": "editor/index.html",
+      "build/editor/css/main.css": "editor/css/main.css",
+      "build/editor/js/HolmAdapter.js": "editor/js/HolmAdapter.js",
+      "build/editor/js/Menubar.Status.js": "editor/js/Menubar.Status.js"
+    },
+    "run": [
+      "node scripts/build-holm.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm",
+      "to": "."
+    }
+  ],
+  "listing": {
+    "allowMissingScreenshots": true
+  },
+  "forbid": [
+    "google-analytics.com",
+    "plausible.io"
+  ]
+}

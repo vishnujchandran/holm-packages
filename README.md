@@ -13,6 +13,7 @@ This repo follows the official [`holmhq/packaged-apps`](https://github.com/holmh
 | [`apps/actual/`](./apps/actual/) | Official-style recipe | Device-only Actual Budget browser preview. |
 | [`apps/memos/`](./apps/memos/) | Official-style recipe | Memos note-taking adapted to Holm sign-in and storage. |
 | [`apps/pastebin/`](./apps/pastebin/) | Official-style recipe | Rust pastebin workflow ported to Holm-native JavaScript. |
+| [`apps/threejs-editor/`](./apps/threejs-editor/) | Official-style recipe | three.js Editor packaged with Holm member-private saves. |
 
 ## Install
 
@@ -24,6 +25,7 @@ holm @<peer> app install github.com/vishnujchandran/holm-packages/actual --host 
 holm @<peer> app install github.com/vishnujchandran/holm-packages/mapus --host <host>
 holm @<peer> app install github.com/vishnujchandran/holm-packages/memos --host <host>
 holm @<peer> app install github.com/vishnujchandran/holm-packages/pastebin --host <host>
+holm @<peer> app install github.com/vishnujchandran/holm-packages/threejs-editor --host <host>
 ```
 
 For explicit versions, use the tag from `index.json`, for example:
