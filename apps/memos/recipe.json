@@ -1,0 +1,49 @@
+{
+  "app": "memos",
+  "version": "26.11.3-holm.2",
+  "title": "Memos",
+  "description": "Simple note-taking for your everyday thoughts, adapted for Holm sign-in and storage.",
+  "themeColor": "#f59e0b",
+  "upstream": {
+    "name": "Memos",
+    "maker": "Memos",
+    "repo": "https://github.com/usememos/memos.git",
+    "tag": "26.11.3",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "license": "MIT"
+  },
+  "changes": "The Go server, SQL databases and Memos account system are not run on Holm. This package builds the upstream React frontend with a Holm backend adapter, uses Holm sign-in for identity, stores memo metadata, relations, reactions, share grants and basic space metadata in Holm app data store, and stores attachment bytes in Holm app S3. The first package focuses on memo CRUD, attachments, timeline/search filters, reactions, share links and a personal default space; advanced upstream features such as full admin/settings parity, webhooks, AI providers and multi-member SPACE collaboration are intentionally limited until they can be mapped safely to Holm capabilities.",
+  "build": {
+    "node": "24",
+    "add": {
+      "build/holm/api/main.js": "holm/api/main.js",
+      "build/holm/holm.json": "holm/holm.json",
+      "build/holm/README.md": "holm/README.md",
+      "build/web/src/holm/client.ts": "web/src/holm/client.ts",
+      "build/web/src/connect.ts": "web/src/connect.ts",
+      "build/web/src/components/AppSidebar/SidebarAccount.tsx": "web/src/components/AppSidebar/SidebarAccount.tsx",
+      "build/web/src/components/UserMenu.tsx": "web/src/components/UserMenu.tsx",
+      "build/web/src/pages/SignIn.tsx": "web/src/pages/SignIn.tsx"
+    },
+    "env": {
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
+    },
+    "run": [
+      "cd web && pnpm install --frozen-lockfile",
+      "cd web && VITE_BACKEND=holm pnpm build --outDir=../holm/web --emptyOutDir"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm",
+      "to": "."
+    }
+  ],
+  "listing": {
+    "allowMissingScreenshots": true
+  },
+  "forbid": [
+    "google-analytics.com",
+    "plausible.io"
+  ]
+}

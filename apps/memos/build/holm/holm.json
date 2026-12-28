@@ -1,0 +1,19 @@
+{
+  "name": "memos",
+  "title": "Memos",
+  "description": "Simple note-taking for your everyday thoughts.",
+  "themeColor": "#f59e0b",
+  "web": {
+    "spa": true
+  },
+  "ds": {
+    "indexes": {
+      "memos": ["uid", "creatorMemberId", "visibility", "parent"],
+      "attachments": ["uid", "creatorMemberId", "memo"],
+      "uploads": ["uid", "creatorMemberId"],
+      "memoRelations": ["memo", "relatedMemo", "creatorMemberId"],
+      "memoReactions": ["memo", "creator", "reactionType", "creatorMemberId", "name"],
+      "memoShares": ["memo", "token", "creatorMemberId", "name"]
+    }
+  }
+}

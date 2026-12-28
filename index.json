@@ -61,6 +61,35 @@
       "screenshots": []
     },
     {
+      "name": "memos",
+      "path": "memos",
+      "version": "26.11.3-holm.2",
+      "tag": "memos/v26.11.3-holm.2",
+      "h1": "h1:EC+Gqxbf1hD7zM5A4psofrfFzJb395sVbQ46lchiF7c=",
+      "recipe": "a9b109e93ca1fe91",
+      "files": 263,
+      "size": 11776128,
+      "title": "Memos",
+      "themeColor": "#f59e0b",
+      "symbol": "M 5 3 L 19 3 C 20.104569 3 21 3.895431 21 5 L 21 19 C 21 20.104569 20.104569 21 19 21 L 5 21 C 3.895431 21 3 20.104569 3 19 L 3 5 C 3 3.895431 3.895431 3 5 3 Z M 7 7 L 17 7 L 17 9 L 7 9 Z M 7 11 L 17 11 L 17 13 L 7 13 Z M 7 15 L 13 15 L 13 17 L 7 17 Z",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "Memos",
+        "maker": "Memos",
+        "url": "https://github.com/usememos/memos.git",
+        "release": "26.11.3",
+        "license": "MIT"
+      },
+      "subtitle": "Personal notes on your Holm node",
+      "category": "Productivity",
+      "featured": false,
+      "description": "Capture everyday thoughts in a personal timeline with Holm sign-in and node-local storage. This package adapts the upstream Memos frontend to a Holm-native backend adapter.\n\nThe Holm package supports memo creation, editing, deletion, attachments, reactions, relations, share links and basic timeline filters. Full admin/settings parity, AI providers, webhooks and multi-member SPACE collaboration are intentionally limited until they can be mapped safely to Holm.",
+      "access": "Members sign in with their Holm account. Private memos are only readable by their creator; public and protected visibility follow the adapter's server-side checks.",
+      "whatsNew": "Adds a Holm-native Memos package with sign-in, app data store, app S3, reactions, relations and share links.",
+      "screenshots": []
+    },
+    {
       "name": "pastebin",
       "path": "pastebin",
       "version": "3.9.0-holm.3",

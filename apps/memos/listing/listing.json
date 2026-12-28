@@ -1,0 +1,8 @@
+{
+  "subtitle": "Personal notes on your Holm node",
+  "category": "Productivity",
+  "description": "Capture everyday thoughts in a personal timeline with Holm sign-in and node-local storage. This package adapts the upstream Memos frontend to a Holm-native backend adapter.\n\nThe Holm package supports memo creation, editing, deletion, attachments, reactions, relations, share links and basic timeline filters. Full admin/settings parity, AI providers, webhooks and multi-member SPACE collaboration are intentionally limited until they can be mapped safely to Holm.",
+  "access": "Members sign in with their Holm account. Private memos are only readable by their creator; public and protected visibility follow the adapter's server-side checks.",
+  "whatsNew": "Adds a Holm-native Memos package with sign-in, app data store, app S3, reactions, relations and share links.",
+  "screenshots": []
+}
